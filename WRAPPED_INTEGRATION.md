@@ -38,3 +38,9 @@ Production integration is intentionally deferred. Existing bot and PostgreSQL mi
 - Cover redesign with original demo avatar, collapsed demo controls, 15 scene backgrounds, 9 composition layouts, separate entrance animations and two-layer CSS background crossfades.
 - Reduced-motion disables transitions and looping CSS animations; autoplay initially off for that preference. No beat synchronization or live-device visual verification claimed.
 - Existing yearly data contracts and production isolation unchanged.
+
+
+## v0.7 performance and audio continuity
+- Five existing user-supplied edited tracks remain unchanged on disk. Web Audio fetches and caches clips, decodes each once, uses a 1.15 s equal-power gain crossfade independent of rendering frames, and keeps the same cue playing across adjacent slides. Old audio is retained while the incoming buffer loads. Stale requests and retiring voices are bounded. Loop edges are overlap-mixed to avoid a hard stop when lingering on a slide; this is crossfade, not beat matching.
+- Avatars are composited once per demo outfit into a 666×960 transparent image during idle work. Existing original layers remain for share export and fallback. Story SVG nodes and progress buttons are reused. Background and entrance animations no longer force layout using offsetWidth. Calendar, tile and window lighting animate opacity; duplicate nested SVG shadows are eliminated. All 15 scene types and nine entrance variants remain.
+- Logic simulation covers all 8 profiles / 72 slides, five decoded cues, rapid swipe cancellation, same-track continuity, and mute/resume. Actual frame pacing and audio mixing on iOS Safari / Telegram remain device checks.
