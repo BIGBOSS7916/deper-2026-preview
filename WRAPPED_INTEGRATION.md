@@ -31,3 +31,10 @@ Production integration is intentionally deferred. Existing bot and PostgreSQL mi
 - For real users use the authenticated server-side render_user_avatar_image(..., transparent_background=True, output_path=..., write_cache_state=False, use_existing_cache=False) or a detached snapshot render with verified equipment. Cache by avatar/equipment revision, with controlled resource use and no writes to the live user profile; return a transparent PNG through an authenticated same-origin endpoint. Normalize to the original 2846×1600 coordinate system before using the demo crop (870,0,1110,1600). An adapter can validate and fetch that PNG into avatarRender.dataUri for display and export. Never send player data or equipment into this public demo.
 - The demo includes an original procedural 100 BPM, 19.2-second instrumental WAV loop (24 kHz mono PCM); no sampled or third-party music. Playback starts from the explicit start button, can be muted, and pauses when the viewer closes or the page is hidden. Native iOS/Telegram playback and real PNG export still require device verification.
 - Autoplay is optional and disabled by default for reduced-motion preference. Slide timing is independent of audio playback; CSS entrance/loop animations are not beat-perfect synchronization. A pause control, swipe, tap and manual navigation are supported.
+
+
+## v0.4 motion and music revision
+- Removed the procedural soundtrack from the active demo and repository tree. No default music until an approved track with suitable rights is supplied. Optional device-local audio picker (50 MB max) uses an object URL; the chosen file is never uploaded. Sound button appears only with a selected track.
+- Cover redesign with original demo avatar, collapsed demo controls, 15 scene backgrounds, 9 composition layouts, separate entrance animations and two-layer CSS background crossfades.
+- Reduced-motion disables transitions and looping CSS animations; autoplay initially off for that preference. No beat synchronization or live-device visual verification claimed.
+- Existing yearly data contracts and production isolation unchanged.
