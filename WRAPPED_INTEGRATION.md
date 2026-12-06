@@ -24,3 +24,10 @@ Example data shape (all illustrative):
 - All shared cards should be opt-in and allow hiding private balances. Current demo exports fictional data only.
 
 Production integration is intentionally deferred. Existing bot and PostgreSQL migration were not modified.
+
+
+## v0.3 avatar and audio
+- Public demo contains only nine explicitly selected original PNG art assets from the DODEPER RubyHost import branch, with original bytes/paths/blob SHAs recorded in wrapped-avatar.js. All outfits and profiles are fictional. Placement follows the legacy 2846×1600 canvas, anchors and item offsets; this browser preview is not a replacement for the production renderer.
+- For real users use the authenticated server-side render_user_avatar_image(..., transparent_background=True, output_path=..., write_cache_state=False, use_existing_cache=False) or a detached snapshot render with verified equipment. Cache by avatar/equipment revision, with controlled resource use and no writes to the live user profile; return a transparent PNG through an authenticated same-origin endpoint. Normalize to the original 2846×1600 coordinate system before using the demo crop (870,0,1110,1600). An adapter can validate and fetch that PNG into avatarRender.dataUri for display and export. Never send player data or equipment into this public demo.
+- The demo includes an original procedural 100 BPM, 19.2-second instrumental WAV loop (24 kHz mono PCM); no sampled or third-party music. Playback starts from the explicit start button, can be muted, and pauses when the viewer closes or the page is hidden. Native iOS/Telegram playback and real PNG export still require device verification.
+- Autoplay is optional and disabled by default for reduced-motion preference. Slide timing is independent of audio playback; CSS entrance/loop animations are not beat-perfect synchronization. A pause control, swipe, tap and manual navigation are supported.
