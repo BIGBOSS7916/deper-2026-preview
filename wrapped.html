@@ -254,7 +254,7 @@ const soundtrack={
 };
 const cueByArt={face:'dynasty',orbit:'innocent',chat:'karma',coin:'bank',transfer:'bank',games:'six',grid:'mile',crypto:'bank',stocks:'bank',business:'empress',shirt:'malo',home:'empress',friends:'karma',type:'jealous',summary:'dynasty'};
 const supplied=window.DEPER_SOUNDTRACK||{};for(const key of Object.keys(soundtrack)){if(validCue(supplied[key]))soundtrack[key]={...soundtrack[key],...supplied[key]}}const fallbacks={karma:'innocent',malo:'empress',jealous:'dynasty',six:'mile'};function cueFor(s){const key=cueByArt[s?.art],cue=soundtrack[key];return validCue(cue)?cue:soundtrack[fallbacks[key]]||null}
-function validCue(c){return !!(c&&typeof c.src==='string'&&/^\.\/audio\/[a-zA-Z0-9._-]+\.(mp3|m4a|ogg|wav)$/.test(c.src)&&Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.start>=0&&c.end>c.start)}
+function validCue(c){return !!(c&&typeof c.src==='string'&&(/^\.\/audio\/[a-zA-Z0-9._-]+\.(mp3|m4a|ogg|wav)$/.test(c.src)||(c.src.length<1500000&&/^data:audio\/mpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(c.src)))&&Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.start>=0&&c.end>c.start)}
 
 let playingCue=null;
 function stopMusic(){++soundEpoch;$('music').pause();$('musicAlt').pause()}
