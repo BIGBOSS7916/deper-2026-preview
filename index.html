@@ -105,6 +105,11 @@ html,body,button,a,input,select,textarea,[role=button],.wizard,.wizard-scroll{to
 
 .bug-category{min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.bug-empty{font-size:clamp(22px,6vw,38px);font-weight:600;letter-spacing:-.03em;color:var(--text);padding:24px 0}.bug-empty small{display:block;color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0;margin-top:8px}.bug-detail{min-height:54vh;padding:32px 0;display:flex;flex-direction:column;justify-content:center;text-align:center}.bug-detail h1{font-size:clamp(42px,10vw,80px)}.nominee-source{display:inline-block;font-size:12px;color:var(--gold);margin:7px 0;overflow-wrap:anywhere}.choice-copy strong,.nominee-body h3{overflow-wrap:anywhere}.wizard-choice{min-height:75px}
 .wizard-choice-wrap{min-width:0;position:relative}.wizard-choice-wrap .wizard-choice{width:100%}.wizard-choice-wrap.has-source .wizard-choice{padding-bottom:38px;min-height:102px}.wizard-choice-wrap .nominee-source{position:absolute;bottom:7px;left:12px;right:12px;display:block;padding:5px 8px;text-align:center;margin:0;font-size:12px;font-weight:700;color:var(--gold);border-top:1px solid #ffffff16;text-decoration:none;line-height:1.2}.wizard-choice-wrap .nominee-source:focus-visible{outline:2px solid var(--gold);outline-offset:1px}.wizard-choice-wrap .nominee-source:hover{text-decoration:underline}
+/* wide promotional artwork: show the complete original composition */
+[data-nomination="donat"] .choice-art{aspect-ratio:16/9!important}
+[data-nomination="donat"] .choice-art img{object-fit:contain;object-position:center;background:#151411}
+.nominee-grid:has(img[src*="/nominees/gameboy.webp"]) .nominee-art{aspect-ratio:16/9;height:auto}
+.nominee-grid:has(img[src*="/nominees/gameboy.webp"]) .nominee-art img{object-fit:contain;object-position:center}
 </style><script src="./wrapped-avatar.js"></script><script>// Set mode to 'server' only after implementing docs/API.md and loading the official Telegram SDK before this script.
 window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, storageKey: 'the-deper-2026-demo-v2' };
 </script><script>window.DEPER_DATA = (() => {
@@ -281,7 +286,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/5311",
     "initials": "GA",
-    "image": "",
+    "image": "./award-assets/nominees/gameboy.webp",
     "active": true,
     "sample": false
    },
@@ -291,7 +296,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/7251",
     "initials": "СЕ",
-    "image": "",
+    "image": "./award-assets/nominees/boss.webp",
     "active": true,
     "sample": false
    },
@@ -301,7 +306,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/6936",
     "initials": "СЕ",
-    "image": "",
+    "image": "./award-assets/nominees/litvin.webp",
     "active": true,
     "sample": false
    },
@@ -311,7 +316,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/7326",
     "initials": "ФУ",
-    "image": "",
+    "image": "./award-assets/nominees/football.webp",
     "active": true,
     "sample": false
    }
@@ -551,7 +556,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/BIGmops_746",
     "initials": "BI",
-    "image": "",
+    "image": "./award-assets/nominees/bigmops_746.webp",
     "active": true,
     "sample": false
    },
@@ -561,7 +566,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/TigrFlon",
     "initials": "TI",
-    "image": "",
+    "image": "./award-assets/nominees/tigrflon.webp",
     "active": true,
     "sample": false
    }
@@ -613,7 +618,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/TigrFlon",
     "initials": "TI",
-    "image": "",
+    "image": "./award-assets/nominees/tigrflon.webp",
     "active": true,
     "sample": false
    }
@@ -635,7 +640,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/faghere",
     "initials": "FA",
-    "image": "",
+    "image": "./award-assets/nominees/faghere.webp",
     "active": true,
     "sample": false
    },
@@ -655,7 +660,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/EM_APbYZ",
     "initials": "EM",
-    "image": "",
+    "image": "./award-assets/nominees/em_apbyz.webp",
     "active": true,
     "sample": false
    }
@@ -811,12 +816,12 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
   "number": "16"
  }
 ];
- return {season:2026,catalogRevision:2,stage:'open',opensAt:'2026-12-18T12:00:00+03:00',closesAt:null,resultsPublished:false,wrappedEnabled:false,categories,votes:{},counts:{},isAdmin:true,viewer:{name:'гость демоверсии'}};
+ return {season:2026,catalogRevision:3,stage:'open',opensAt:'2026-12-18T12:00:00+03:00',closesAt:null,resultsPublished:false,wrappedEnabled:false,categories,votes:{},counts:{},isAdmin:true,viewer:{name:'гость демоверсии'}};
 })();
 </script><script>(() => {
  const cfg=window.DEPER_CONFIG, clone=x=>JSON.parse(JSON.stringify(x));
  let state=clone(window.DEPER_DATA), storageWarning=false;
- if(cfg.mode==='demo'){try{const raw=localStorage.getItem(cfg.storageKey);if(raw){const parsed=JSON.parse(raw);if(parsed.season===2026&&Array.isArray(parsed.categories)&&parsed.votes){state=parsed;if((state.catalogRevision||0)<2){const fresh=clone(window.DEPER_DATA.categories);for(const c of fresh){const old=state.categories.find(x=>x.id===c.id);if(!old)continue;for(const n of c.nominees){const prev=old.nominees.find(x=>x.id===n.id);if(prev?.image&&!n.image)n.image=prev.image;}if(c.nominees.some(n=>n.id===old.winnerId))c.winnerId=old.winnerId;}state.categories=fresh;state.catalogRevision=2;state.resultsPublished=false;localStorage.setItem(cfg.storageKey,JSON.stringify(state));}}}}catch(e){storageWarning=true;}}
+ if(cfg.mode==='demo'){try{const raw=localStorage.getItem(cfg.storageKey);if(raw){const parsed=JSON.parse(raw);if(parsed.season===2026&&Array.isArray(parsed.categories)&&parsed.votes){state=parsed;if((state.catalogRevision||0)<3){const fresh=clone(window.DEPER_DATA.categories);for(const c of fresh){const old=state.categories.find(x=>x.id===c.id);if(!old)continue;for(const n of c.nominees){const prev=old.nominees.find(x=>x.id===n.id);if(prev?.image&&!n.image)n.image=prev.image;}if(c.nominees.some(n=>n.id===old.winnerId))c.winnerId=old.winnerId;}state.categories=fresh;state.catalogRevision=3;state.resultsPublished=false;localStorage.setItem(cfg.storageKey,JSON.stringify(state));}}}}catch(e){storageWarning=true;}}
  const persist=()=>{try{localStorage.setItem(cfg.storageKey,JSON.stringify(state));}catch(e){storageWarning=true;}return clone(state)};
  const stage=s=>{if(s.resultsPublished)return 'published';if(s.stage!=='auto')return s.stage;const now=Date.now();if(now<Date.parse(s.opensAt))return 'upcoming';if(s.closesAt&&now>=Date.parse(s.closesAt))return 'closed';return 'open';};
  const request=async(path,method='GET',body)=>{const initData=window.Telegram?.WebApp?.initData;if(!initData)throw new Error('открой приложение через telegram');const res=await fetch(cfg.apiBase+path,{method,headers:{'Content-Type':'application/json','Authorization':'tma '+initData},cache:'no-store',...(body===undefined?{}:{body:JSON.stringify(body)})});let data;try{data=await res.json()}catch{throw new Error('сервер временно недоступен');}if(!res.ok)throw new Error(data.message||'не удалось выполнить запрос');return data;};
