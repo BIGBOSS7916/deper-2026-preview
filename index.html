@@ -119,6 +119,47 @@ html,body,button,a,input,select,textarea,[role=button],.wizard,.wizard-scroll{to
 
 /* final nominee artwork and editorial text-only cards */
 .wizard-choice.text-only .choice-art{display:none!important}.wizard-choice.text-only{min-height:110px!important;display:flex!important;align-items:center;justify-content:space-between;padding:18px!important;gap:12px}.wizard-choice-wrap.has-source .wizard-choice.text-only{padding-bottom:42px!important}.wizard-choice.text-only .choice-copy{flex:1;min-width:0}.nominee-card.text-only .nominee-body{padding:24px;min-height:130px;display:flex;flex-direction:column;justify-content:center}.nominee-card.text-only h3,.wizard-choice.text-only .choice-copy strong{font-size:clamp(17px,4.2vw,26px);line-height:1.2}.nominee-grid[data-nomination="quote"] .nominee-card h3::before,.ballot-scene[data-nomination="quote"] .choice-copy strong::before{content:'«'}.nominee-grid[data-nomination="quote"] .nominee-card h3::after,.ballot-scene[data-nomination="quote"] .choice-copy strong::after{content:'»'}.nominee-grid[data-nomination="quote"] .nominee-card.text-only,.ballot-scene[data-nomination="quote"] .wizard-choice.text-only{background:linear-gradient(145deg,#30261b,#161513 70%)}.ballot-scene[data-nomination="event"] .choice-art,.ballot-scene[data-nomination="tournament"] .choice-art,.nominee-grid[data-nomination="event"] .nominee-art,.nominee-grid[data-nomination="tournament"] .nominee-art{aspect-ratio:4/3!important;height:auto!important}.ballot-scene[data-nomination="event"] .choice-art img,.ballot-scene[data-nomination="tournament"] .choice-art img,.nominee-grid[data-nomination="event"] .nominee-art img,.nominee-grid[data-nomination="tournament"] .nominee-art img,.ballot-scene[data-nomination="update"] .choice-art img,.ballot-scene[data-nomination="zavoz"] .choice-art img,.nominee-grid[data-nomination="update"] .nominee-art img,.nominee-grid[data-nomination="zavoz"] .nominee-art img{object-fit:contain!important;object-position:center!important;background:#151411}
+
+/* HD editorial nominee cards — full image, no initials for intentional text entries. */
+.ballot-scene .wizard-choices{align-items:stretch;gap:14px}
+.ballot-scene .wizard-choice-wrap{display:flex;flex-direction:column;overflow:hidden;border:1px solid #d5b87940;border-radius:12px;background:#171615;transition:border-color .15s,background .15s}
+.ballot-scene .wizard-choice-wrap:has(.chosen){border-color:#f1d59d;background:#30271b;box-shadow:0 0 0 1px #e6c58e50}
+.ballot-scene .wizard-choice-wrap .wizard-choice{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border:0;border-radius:0;padding:0!important;min-height:0;gap:0;box-shadow:none;background:transparent;overflow:hidden}
+.ballot-scene .wizard-choice-wrap .nominee-source{position:static;display:block;margin:0;padding:12px 14px;text-align:left;border-top:1px solid #d5b87929;color:#e3cba0;min-height:40px;line-height:1.3}
+.ballot-scene .wizard-choice .choice-art,.nominee-grid .nominee-art{width:100%;height:auto!important;aspect-ratio:1/1!important;background:#101012;border:0;border-radius:0;display:block;position:relative;overflow:hidden}
+.ballot-scene .choice-art:after{display:none}
+.ballot-scene .choice-art img,.nominee-grid .nominee-art img{width:100%;height:100%;object-fit:contain!important;object-position:center!important;display:block;background:#101012}
+.ballot-scene:is([data-nomination="donat"],[data-nomination="zavoz"]) .choice-art,.nominee-grid:is([data-nomination="donat"],[data-nomination="zavoz"]) .nominee-art{aspect-ratio:16/9!important}
+.ballot-scene:is([data-nomination="event"],[data-nomination="tournament"],[data-nomination="update"]) .choice-art,.nominee-grid:is([data-nomination="event"],[data-nomination="tournament"],[data-nomination="update"]) .nominee-art{aspect-ratio:4/5!important}
+.ballot-scene .choice-copy{padding:14px 14px 16px;min-height:74px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.ballot-scene .choice-copy strong,.nominee-grid .nominee-body h3{line-height:1.22;letter-spacing:-.025em;overflow-wrap:anywhere}
+.ballot-scene .choice-radio{top:10px;right:10px;background:#101012d9;border:1px solid #efdbac}
+.ballot-scene .chosen .choice-radio{background:#efd5a2;color:#14110b}
+.nominee-grid .nominee-card{border:1px solid #d5b87935;border-radius:12px;background:#171615}
+.nominee-grid .nominee-body{padding:16px}
+.nominee-grid .art-label{display:none}
+.ballot-scene .wizard-choice-wrap:has(.text-only),.nominee-grid .nominee-card.text-only{background:radial-gradient(ellipse at 92% 4%,#bca16c16,transparent 58%),linear-gradient(140deg,#25201a,#141313 75%)}
+.ballot-scene .wizard-choice.text-only{min-height:168px!important;display:flex!important;justify-content:center;padding:18px 42px 18px 20px!important;align-items:stretch}
+.ballot-scene .wizard-choice.text-only .choice-art{display:none!important}
+.ballot-scene .wizard-choice.text-only .choice-copy{padding:0;min-height:0;gap:10px}
+.ballot-scene .text-only .choice-copy:before,.nominee-grid .text-only .nominee-body:before{content:'THE DEPER / 2026';font-size:9px;font-weight:750;letter-spacing:.18em;color:#baa47d;display:block;margin-bottom:7px}
+.ballot-scene .wizard-choice.text-only .choice-copy strong,.nominee-grid .nominee-card.text-only h3{font-size:clamp(20px,4.2vw,29px);font-weight:650;line-height:1.25;color:#f5e9d1}
+.ballot-scene .wizard-choice.text-only .choice-copy small,.nominee-grid .nominee-card.text-only p{color:#c6b69b;font-size:12px;line-height:1.4}
+.nominee-grid .nominee-card.text-only .nominee-body{min-height:168px;padding:22px;justify-content:center;gap:8px}
+.ballot-scene[data-nomination="quote"] .wizard-choices,.nominee-grid[data-nomination="quote"]{grid-template-columns:1fr!important}
+.ballot-scene[data-nomination="quote"] .text-only .choice-copy:before,.nominee-grid[data-nomination="quote"] .text-only .nominee-body:before{content:'ЦИТАТА / 2026'}
+.ballot-scene[data-nomination="quote"] .text-only .choice-copy strong,.nominee-grid[data-nomination="quote"] .text-only h3{font-family:Georgia,serif;font-weight:500;font-size:clamp(25px,6vw,42px)}
+.ballot-scene[data-nomination="meme"] .text-only .choice-copy:before,.nominee-grid[data-nomination="meme"] .text-only .nominee-body:before{content:'МЕМ / 2026'}
+.ballot-scene .choice-art.asset-failed,.nominee-grid .nominee-art.asset-failed{display:none}
+@media(max-width:600px){
+.ballot-scene .wizard-choices,.nominee-grid{gap:10px}
+.ballot-scene[data-nomination="meme"] .wizard-choices,.nominee-grid[data-nomination="meme"],.ballot-scene[data-nomination="zavoz"] .wizard-choices,.ballot-scene[data-nomination="update"] .wizard-choices{grid-template-columns:1fr!important}
+.ballot-scene[data-nomination="meme"] .choice-art{aspect-ratio:16/9!important}
+.ballot-scene[data-nomination="update"] .choice-art{aspect-ratio:16/9!important}
+.ballot-scene .choice-copy{padding:12px;min-height:68px}
+.ballot-scene .choice-copy strong{font-size:17px}
+.ballot-scene .wizard-choice.text-only{min-height:145px!important}
+}
 </style><script src="./wrapped-avatar.js"></script><script>// Set mode to 'server' only after implementing docs/API.md and loading the official Telegram SDK before this script.
 window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, storageKey: 'the-deper-2026-demo-v2' };
 </script><script>window.DEPER_DATA = (() => {
@@ -156,7 +197,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "",
     "initials": "ТЕ",
-    "image": "./award-assets/nominees/support.webp",
+    "image": "./award-assets/nominees-hd/support.webp",
     "active": true,
     "sample": false
    }
@@ -220,7 +261,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@turtle_squad_tg",
     "source": "https://t.me/turtle_squad_tg",
     "initials": "МО",
-    "image": "./award-assets/nominees/pug.webp",
+    "image": "./award-assets/nominees-hd/pug.webp",
     "active": true,
     "sample": false
    }
@@ -242,7 +283,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@MinerEmpireGame",
     "source": "https://t.me/MinerEmpireGame",
     "initials": "MI",
-    "image": "./award-assets/nominees/miner.webp",
+    "image": "./award-assets/nominees-hd/miner.webp",
     "active": true,
     "sample": false
    },
@@ -252,7 +293,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@turtle_squad_tg",
     "source": "https://t.me/turtle_squad_tg",
     "initials": "МО",
-    "image": "./award-assets/nominees/pug.webp",
+    "image": "./award-assets/nominees-hd/pug.webp",
     "active": true,
     "sample": false
    },
@@ -262,7 +303,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@banditchatbot",
     "source": "https://t.me/banditchatbot",
     "initials": "БО",
-    "image": "./award-assets/nominees/bandit.webp",
+    "image": "./award-assets/nominees-hd/bandit.webp",
     "active": true,
     "sample": false
    }
@@ -295,7 +336,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/5311",
     "initials": "GA",
-    "image": "./award-assets/nominees/gameboy.webp",
+    "image": "./award-assets/nominees-hd/gameboy.webp",
     "active": true,
     "sample": false
    },
@@ -305,7 +346,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/7251",
     "initials": "СЕ",
-    "image": "./award-assets/nominees/boss.webp",
+    "image": "./award-assets/nominees-hd/boss.webp",
     "active": true,
     "sample": false
    },
@@ -315,7 +356,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/6936",
     "initials": "СЕ",
-    "image": "./award-assets/nominees/litvin.webp",
+    "image": "./award-assets/nominees-hd/litvin.webp",
     "active": true,
     "sample": false
    },
@@ -325,7 +366,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/7326",
     "initials": "ФУ",
-    "image": "./award-assets/nominees/football.webp",
+    "image": "./award-assets/nominees-hd/football.webp",
     "active": true,
     "sample": false
    }
@@ -347,7 +388,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/4178",
     "initials": "ИВ",
-    "image": "./award-assets/nominees/march8.webp",
+    "image": "./award-assets/nominees-hd/march8.webp",
     "active": true,
     "sample": false
    },
@@ -357,7 +398,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/5557",
     "initials": "ИВ",
-    "image": "./award-assets/nominees/victory.webp",
+    "image": "./award-assets/nominees-hd/victory.webp",
     "active": true,
     "sample": false
    },
@@ -367,7 +408,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/7395",
     "initials": "НО",
-    "image": "./award-assets/nominees/night13.webp",
+    "image": "./award-assets/nominees-hd/night13.webp",
     "active": true,
     "sample": false
    }
@@ -389,7 +430,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_tournaments/68",
     "initials": "ST",
-    "image": "./award-assets/nominees/major-autumn.webp",
+    "image": "./award-assets/nominees-hd/major-autumn.webp",
     "active": true,
     "sample": false
    },
@@ -399,7 +440,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/2233",
     "initials": "DO",
-    "image": "./award-assets/nominees/duo.webp",
+    "image": "./award-assets/nominees-hd/duo.webp",
     "active": true,
     "sample": false
    },
@@ -409,7 +450,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/3690",
     "initials": "ТУ",
-    "image": "./award-assets/nominees/clash.webp",
+    "image": "./award-assets/nominees-hd/clash.webp",
     "active": true,
     "sample": false
    },
@@ -419,7 +460,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/5057",
     "initials": "ТУ",
-    "image": "./award-assets/nominees/brawl.webp",
+    "image": "./award-assets/nominees-hd/brawl.webp",
     "active": true,
     "sample": false
    }
@@ -451,7 +492,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/4729",
     "initials": "ГЛ",
-    "image": "./award-assets/nominees/april.webp",
+    "image": "./award-assets/nominees-hd/april.webp",
     "active": true,
     "sample": false
    },
@@ -461,7 +502,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/6072",
     "initials": "ЛЕ",
-    "image": "./award-assets/nominees/summer.webp",
+    "image": "./award-assets/nominees-hd/summer.webp",
     "active": true,
     "sample": false
    },
@@ -471,7 +512,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/7205",
     "initials": "DO",
-    "image": "./award-assets/nominees/dodeper3.webp",
+    "image": "./award-assets/nominees-hd/dodeper3.webp",
     "active": true,
     "sample": false
    }
@@ -493,7 +534,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/turtle_squad_tg/2451",
     "initials": "ПО",
-    "image": "./award-assets/nominees/purchase.webp",
+    "image": "./award-assets/nominees-hd/purchase.webp",
     "active": true,
     "sample": false
    },
@@ -503,7 +544,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/turtle_squad_tg/1789",
     "initials": "КО",
-    "image": "./award-assets/nominees/collab.webp",
+    "image": "./award-assets/nominees-hd/collab.webp",
     "active": true,
     "sample": false
    },
@@ -523,7 +564,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_tournaments/68",
     "initials": "DO",
-    "image": "./award-assets/nominees/major-autumn.webp",
+    "image": "./award-assets/nominees-hd/major-autumn.webp",
     "active": true,
     "sample": false
    }
@@ -545,7 +586,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/kallsttroy",
     "initials": "KA",
-    "image": "./award-assets/nominees/kallsttroy.webp",
+    "image": "./award-assets/nominees-hd/kallsttroy.webp",
     "active": true,
     "sample": false
    },
@@ -555,7 +596,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/Vigastu",
     "initials": "VI",
-    "image": "./award-assets/nominees/vigastu.webp",
+    "image": "./award-assets/nominees-hd/vigastu.webp",
     "active": true,
     "sample": false
    },
@@ -565,7 +606,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/BIGmops_746",
     "initials": "BI",
-    "image": "./award-assets/nominees/bigmops_746.webp",
+    "image": "./award-assets/nominees-hd/bigmops_746.webp",
     "active": true,
     "sample": false
    },
@@ -575,7 +616,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/TigrFlon",
     "initials": "TI",
-    "image": "./award-assets/nominees/tigrflon.webp",
+    "image": "./award-assets/nominees-hd/tigrflon.webp",
     "active": true,
     "sample": false
    }
@@ -597,7 +638,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/kallsttroy",
     "initials": "KA",
-    "image": "./award-assets/nominees/kallsttroy.webp",
+    "image": "./award-assets/nominees-hd/kallsttroy.webp",
     "active": true,
     "sample": false
    },
@@ -607,7 +648,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/Mashpik0",
     "initials": "MA",
-    "image": "./award-assets/nominees/mashpik0.webp",
+    "image": "./award-assets/nominees-hd/mashpik0.webp",
     "active": true,
     "sample": false
    },
@@ -617,7 +658,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/Kristi0s",
     "initials": "KR",
-    "image": "./award-assets/nominees/kristi0s.webp",
+    "image": "./award-assets/nominees-hd/kristi0s.webp",
     "active": true,
     "sample": false
    },
@@ -627,7 +668,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/TigrFlon",
     "initials": "TI",
-    "image": "./award-assets/nominees/tigrflon.webp",
+    "image": "./award-assets/nominees-hd/tigrflon.webp",
     "active": true,
     "sample": false
    }
@@ -649,7 +690,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/faghere",
     "initials": "FA",
-    "image": "./award-assets/nominees/faghere.webp",
+    "image": "./award-assets/nominees-hd/faghere.webp",
     "active": true,
     "sample": false
    },
@@ -659,7 +700,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/Kristi0s",
     "initials": "KR",
-    "image": "./award-assets/nominees/kristi0s.webp",
+    "image": "./award-assets/nominees-hd/kristi0s.webp",
     "active": true,
     "sample": false
    },
@@ -669,7 +710,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/EM_APbYZ",
     "initials": "EM",
-    "image": "./award-assets/nominees/em_apbyz.webp",
+    "image": "./award-assets/nominees-hd/em_apbyz.webp",
     "active": true,
     "sample": false
    }
@@ -691,7 +732,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@dodeper_chat",
     "source": "https://t.me/dodeper_chat",
     "initials": "DC",
-    "image": "./award-assets/nominees/dodeper-chat.webp",
+    "image": "./award-assets/nominees-hd/dodeper-chat.webp",
     "active": true,
     "sample": false
    },
@@ -701,7 +742,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@m1sfits_chat",
     "source": "https://t.me/m1sfits_chat",
     "initials": "MC",
-    "image": "./award-assets/nominees/misfits-chat.webp",
+    "image": "./award-assets/nominees-hd/misfits-chat.webp",
     "active": true,
     "sample": false
    },
@@ -711,7 +752,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@dodeper_casino",
     "source": "https://t.me/dodeper_casino",
     "initials": "DK",
-    "image": "./award-assets/nominees/dodeper-casino.webp",
+    "image": "./award-assets/nominees-hd/dodeper-casino.webp",
     "active": true,
     "sample": false
    }
@@ -733,7 +774,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@dodeperplaybot",
     "source": "https://t.me/dodeperplaybot",
     "initials": "БО",
-    "image": "./award-assets/nominees/dodeper.webp",
+    "image": "./award-assets/nominees-hd/dodeper.webp",
     "active": true,
     "sample": false
    },
@@ -743,7 +784,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@turtle_squad_tg",
     "source": "https://t.me/turtle_squad_tg",
     "initials": "МО",
-    "image": "./award-assets/nominees/pug.webp",
+    "image": "./award-assets/nominees-hd/pug.webp",
     "active": true,
     "sample": false
    },
@@ -753,7 +794,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@MinerEmpireGame",
     "source": "https://t.me/MinerEmpireGame",
     "initials": "MI",
-    "image": "./award-assets/nominees/miner.webp",
+    "image": "./award-assets/nominees-hd/miner.webp",
     "active": true,
     "sample": false
    },
@@ -763,7 +804,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeperplaybot/DODEPERWIN",
     "initials": "DO",
-    "image": "./award-assets/nominees/win.webp",
+    "image": "./award-assets/nominees-hd/win.webp",
     "active": true,
     "sample": false
    }
@@ -785,7 +826,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/Mashpik0",
     "initials": "MA",
-    "image": "./award-assets/nominees/mashpik0.webp",
+    "image": "./award-assets/nominees-hd/mashpik0.webp",
     "active": true,
     "sample": false
    },
@@ -795,7 +836,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/kallsttroy",
     "initials": "KA",
-    "image": "./award-assets/nominees/kallsttroy.webp",
+    "image": "./award-assets/nominees-hd/kallsttroy.webp",
     "active": true,
     "sample": false
    },
@@ -805,7 +846,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/Vigastu",
     "initials": "VI",
-    "image": "./award-assets/nominees/vigastu.webp",
+    "image": "./award-assets/nominees-hd/vigastu.webp",
     "active": true,
     "sample": false
    },
@@ -815,7 +856,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/Kristi0s",
     "initials": "KR",
-    "image": "./award-assets/nominees/kristi0s.webp",
+    "image": "./award-assets/nominees-hd/kristi0s.webp",
     "active": true,
     "sample": false
    }
@@ -825,12 +866,12 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
   "number": "16"
  }
 ];
- return {season:2026,catalogRevision:5,stage:'open',opensAt:'2026-12-18T12:00:00+03:00',closesAt:null,resultsPublished:false,wrappedEnabled:false,categories,votes:{},counts:{},isAdmin:true,viewer:{name:'гость демоверсии'}};
+ return {season:2026,catalogRevision:6,stage:'open',opensAt:'2026-12-18T12:00:00+03:00',closesAt:null,resultsPublished:false,wrappedEnabled:false,categories,votes:{},counts:{},isAdmin:true,viewer:{name:'гость демоверсии'}};
 })();
 </script><script>(() => {
  const cfg=window.DEPER_CONFIG, clone=x=>JSON.parse(JSON.stringify(x));
  let state=clone(window.DEPER_DATA), storageWarning=false;
- if(cfg.mode==='demo'){try{const raw=localStorage.getItem(cfg.storageKey);if(raw){const parsed=JSON.parse(raw);if(parsed.season===2026&&Array.isArray(parsed.categories)&&parsed.votes){state=parsed;if((state.catalogRevision||0)<5){const fresh=clone(window.DEPER_DATA.categories);for(const c of fresh){const old=state.categories.find(x=>x.id===c.id);if(!old)continue;for(const n of c.nominees){const prev=old.nominees.find(x=>x.id===n.id);if(prev?.image&&!n.image)n.image=prev.image;}if(c.nominees.some(n=>n.id===old.winnerId))c.winnerId=old.winnerId;}state.categories=fresh;state.catalogRevision=5;state.resultsPublished=false;localStorage.setItem(cfg.storageKey,JSON.stringify(state));}}}}catch(e){storageWarning=true;}}
+ if(cfg.mode==='demo'){try{const raw=localStorage.getItem(cfg.storageKey);if(raw){const parsed=JSON.parse(raw);if(parsed.season===2026&&Array.isArray(parsed.categories)&&parsed.votes){state=parsed;if((state.catalogRevision||0)<6){const fresh=clone(window.DEPER_DATA.categories);for(const c of fresh){const old=state.categories.find(x=>x.id===c.id);if(!old)continue;for(const n of c.nominees){const prev=old.nominees.find(x=>x.id===n.id);if(prev?.image&&!n.image&&!['quote','meme','update','zavoz'].includes(c.id))n.image=prev.image;}if(c.nominees.some(n=>n.id===old.winnerId))c.winnerId=old.winnerId;}state.categories=fresh;state.catalogRevision=6;localStorage.setItem(cfg.storageKey,JSON.stringify(state));}}}}catch(e){storageWarning=true;}}
  const persist=()=>{try{localStorage.setItem(cfg.storageKey,JSON.stringify(state));}catch(e){storageWarning=true;}return clone(state)};
  const stage=s=>{if(s.resultsPublished)return 'published';if(s.stage!=='auto')return s.stage;const now=Date.now();if(now<Date.parse(s.opensAt))return 'upcoming';if(s.closesAt&&now>=Date.parse(s.closesAt))return 'closed';return 'open';};
  const request=async(path,method='GET',body)=>{const initData=window.Telegram?.WebApp?.initData;if(!initData)throw new Error('открой приложение через telegram');const res=await fetch(cfg.apiBase+path,{method,headers:{'Content-Type':'application/json','Authorization':'tma '+initData},cache:'no-store',...(body===undefined?{}:{body:JSON.stringify(body)})});let data;try{data=await res.json()}catch{throw new Error('сервер временно недоступен');}if(!res.ok)throw new Error(data.message||'не удалось выполнить запрос');return data;};
@@ -975,7 +1016,7 @@ async function fileData(file){if(!file?.size)return null;if(!['image/jpeg','imag
 function editNom(id){const c=current(),n=c.nominees.find(x=>x.id===id);showModal(n?'изменить номинанта':'новый номинант',field('имя','name',n?.name,'text','required maxlength="100"')+area('описание','description',n?.description)+field('инициалы (если нет аватара)','initials',n?.initials,'text','maxlength="4"')+field('ссылка на аватар','image',n?.image?.startsWith('data:')?'':n?.image,'url')+(api.demo?`<label class="form-field">или загрузить фото (до 400 кб)<input type="file" name="file" accept="image/jpeg,image/png,image/webp"></label>`:'')+checkbox('удалить текущий аватар','remove',false)+checkbox('допущен к голосованию','active',n?.active??true)+checkbox('демонстрационная карточка','sample',n?.sample??false),async f=>{let url=String(f.get('image')||'').trim();if(url&&!imageUrl(url))throw new Error('некорректная ссылка');let file=api.demo?await fileData(f.get('file')):null;let image=f.has('remove')?'':file||url||n?.image||'';await act('nominee',{categoryId:c.id,id:n?.id||newId(),name:String(f.get('name')).trim(),description:String(f.get('description')).trim(),initials:String(f.get('initials')).trim(),image,active:f.has('active'),sample:f.has('sample')})})}
 function confirm(title,message,fn,label='подтвердить'){showModal(title,`<p>${e(message)}</p>`,fn,label)}
 async function handle(action){const [op,a,b]=action.split(':');switch(op){case 'wizard':await wizardAction(a,b);break;case 'nav':navigate(a);break;case 'category':navigate('detail',a);break;case 'filter':filter=a;render();break;case 'admintab':adminTab=a;render();break;case 'admincat':navigate('admincat',a);break;case 'close':modal.close();break;case 'vote':{const c=current(),n=c?.nominees.find(x=>x.id===a);if(!n||stage()!=='open')return;confirm(state.votes[c.id]?'изменить голос?':'подтвердить голос?',`номинация «${c.title}» — ${n.name}. голос можно изменить до закрытия.`,async()=>{state=await api.vote(c.id,n.id);render();try{window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred('success')}catch{}toast('голос сохранён')},'голосовать');break;}case 'demo':confirm('демоверсия','для проверки можно открыть голосование, изменить этап, редактировать номинантов и публиковать победителей. реальные данные не используются.',async()=>navigate('admin'),'управление');break;case 'stage':confirm('изменить этап?',`новый этап: ${stageNames[a]||'по расписанию'}.`,()=>act('stage',{stage:a}));break;case 'settings':showModal('расписание',`<p>время московское (UTC+3). точные часы старта и закрытия должны быть утверждены перед релизом.</p>`+field('открытие','opensAt',localTime(state.opensAt),'datetime-local','required')+field('закрытие','closesAt',localTime(state.closesAt),'datetime-local'),f=>act('settings',{opensAt:f.get('opensAt')+':00+03:00',closesAt:f.get('closesAt')?f.get('closesAt')+':00+03:00':null}));break;case 'editcat':editCat(a);break;case 'editnom':editNom(a);break;case 'winner':confirm('выбрать победителя?','проверь количество голосов и согласованное правило разрешения ничьей.',()=>act('winner',{categoryId:a,nomineeId:b}));break;case 'publish':confirm('опубликовать победителей?','победители станут видны всем игрокам.',()=>act('publish',{}),'опубликовать');break;case 'unpublish':confirm('снять публикацию?','победители снова будут скрыты.',()=>act('unpublish',{}));break;case 'reset':confirm('сбросить демоверсию?','локальные голоса и изменения будут удалены.',()=>act('reset',{}),'сбросить');break;}}
-document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-action]');if(!b||b.disabled)return;handle(b.dataset.action).catch(err=>toast(err.message||'не удалось выполнить действие'))});document.addEventListener('error',ev=>{const img=ev.target;if(img instanceof HTMLImageElement&&img.dataset.fallback){const span=document.createElement('span');span.className='monogram';span.textContent=img.dataset.fallback;img.replaceWith(span)}},true);
+document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-action]');if(!b||b.disabled)return;handle(b.dataset.action).catch(err=>toast(err.message||'не удалось выполнить действие'))});document.addEventListener('error',ev=>{const img=ev.target;if(!(img instanceof HTMLImageElement)||!img.dataset.fallback)return;if(img.src.includes('/nominees-hd/')&&!img.dataset.retried){img.dataset.retried='1';img.src=img.src.replace('/nominees-hd/','/nominees/');return}const art=img.closest('.choice-art,.nominee-art');if(art){art.classList.add('asset-failed');art.closest('.wizard-choice,.nominee-card')?.classList.add('text-only');img.remove()}else{const span=document.createElement('span');span.textContent=img.dataset.fallback;img.replaceWith(span)}},true);
 try{const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();tg?.setHeaderColor('#0d0e10');tg?.setBackgroundColor('#0d0e10');tg?.BackButton?.onClick(()=>{if(modal.open)modal.close();else if(view==='wizard')wizardAction('back');else navigate(view==='detail'?'categories':view==='admincat'?'admin':'home')})}catch{}
 api.get().then(s=>{state=s;render();startAwardMusic()}).catch(err=>{app.innerHTML=`<div class="shell" style="padding-top:30px"><div class="empty"><h2>приложение недоступно</h2><p>${e(err.message)}</p><p><a href="">повторить</a></p></div></div>`});
 if(!api.demo)setInterval(async()=>{if(!modal.open&&!pending&&view!=='wizard'){try{state=await api.get();render()}catch{}}},30000);
