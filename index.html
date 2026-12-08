@@ -206,7 +206,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@turtle_squad_tg",
     "source": "https://t.me/turtle_squad_tg",
     "initials": "МО",
-    "image": "",
+    "image": "./award-assets/nominees/pug.webp",
     "active": true,
     "sample": false
    }
@@ -228,7 +228,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@MinerEmpireGame",
     "source": "https://t.me/MinerEmpireGame",
     "initials": "MI",
-    "image": "",
+    "image": "./award-assets/nominees/miner.webp",
     "active": true,
     "sample": false
    },
@@ -238,7 +238,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@turtle_squad_tg",
     "source": "https://t.me/turtle_squad_tg",
     "initials": "МО",
-    "image": "",
+    "image": "./award-assets/nominees/pug.webp",
     "active": true,
     "sample": false
    },
@@ -719,7 +719,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@dodeperplaybot",
     "source": "https://t.me/dodeperplaybot",
     "initials": "БО",
-    "image": "",
+    "image": "./award-assets/nominees/dodeper.webp",
     "active": true,
     "sample": false
    },
@@ -729,7 +729,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@turtle_squad_tg",
     "source": "https://t.me/turtle_squad_tg",
     "initials": "МО",
-    "image": "",
+    "image": "./award-assets/nominees/pug.webp",
     "active": true,
     "sample": false
    },
@@ -739,7 +739,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "@MinerEmpireGame",
     "source": "https://t.me/MinerEmpireGame",
     "initials": "MI",
-    "image": "",
+    "image": "./award-assets/nominees/miner.webp",
     "active": true,
     "sample": false
    },
@@ -749,7 +749,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeperplaybot/DODEPERWIN",
     "initials": "DO",
-    "image": "",
+    "image": "./award-assets/nominees/win.webp",
     "active": true,
     "sample": false
    }
@@ -811,12 +811,12 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
   "number": "16"
  }
 ];
- return {season:2026,catalogRevision:1,stage:'open',opensAt:'2026-12-18T12:00:00+03:00',closesAt:null,resultsPublished:false,wrappedEnabled:false,categories,votes:{},counts:{},isAdmin:true,viewer:{name:'гость демоверсии'}};
+ return {season:2026,catalogRevision:2,stage:'open',opensAt:'2026-12-18T12:00:00+03:00',closesAt:null,resultsPublished:false,wrappedEnabled:false,categories,votes:{},counts:{},isAdmin:true,viewer:{name:'гость демоверсии'}};
 })();
 </script><script>(() => {
  const cfg=window.DEPER_CONFIG, clone=x=>JSON.parse(JSON.stringify(x));
  let state=clone(window.DEPER_DATA), storageWarning=false;
- if(cfg.mode==='demo'){try{const raw=localStorage.getItem(cfg.storageKey);if(raw){const parsed=JSON.parse(raw);if(parsed.season===2026&&Array.isArray(parsed.categories)&&parsed.votes){state=parsed;if(!state.catalogRevision){const fresh=clone(window.DEPER_DATA.categories);for(const c of fresh){const old=state.categories.find(x=>x.id===c.id);if(!old)continue;for(const n of c.nominees){const prev=old.nominees.find(x=>x.id===n.id);if(prev?.image&&!n.image)n.image=prev.image;}if(c.nominees.some(n=>n.id===old.winnerId))c.winnerId=old.winnerId;}state.categories=fresh;state.catalogRevision=1;state.resultsPublished=false;localStorage.setItem(cfg.storageKey,JSON.stringify(state));}}}}catch(e){storageWarning=true;}}
+ if(cfg.mode==='demo'){try{const raw=localStorage.getItem(cfg.storageKey);if(raw){const parsed=JSON.parse(raw);if(parsed.season===2026&&Array.isArray(parsed.categories)&&parsed.votes){state=parsed;if((state.catalogRevision||0)<2){const fresh=clone(window.DEPER_DATA.categories);for(const c of fresh){const old=state.categories.find(x=>x.id===c.id);if(!old)continue;for(const n of c.nominees){const prev=old.nominees.find(x=>x.id===n.id);if(prev?.image&&!n.image)n.image=prev.image;}if(c.nominees.some(n=>n.id===old.winnerId))c.winnerId=old.winnerId;}state.categories=fresh;state.catalogRevision=2;state.resultsPublished=false;localStorage.setItem(cfg.storageKey,JSON.stringify(state));}}}}catch(e){storageWarning=true;}}
  const persist=()=>{try{localStorage.setItem(cfg.storageKey,JSON.stringify(state));}catch(e){storageWarning=true;}return clone(state)};
  const stage=s=>{if(s.resultsPublished)return 'published';if(s.stage!=='auto')return s.stage;const now=Date.now();if(now<Date.parse(s.opensAt))return 'upcoming';if(s.closesAt&&now>=Date.parse(s.closesAt))return 'closed';return 'open';};
  const request=async(path,method='GET',body)=>{const initData=window.Telegram?.WebApp?.initData;if(!initData)throw new Error('открой приложение через telegram');const res=await fetch(cfg.apiBase+path,{method,headers:{'Content-Type':'application/json','Authorization':'tma '+initData},cache:'no-store',...(body===undefined?{}:{body:JSON.stringify(body)})});let data;try{data=await res.json()}catch{throw new Error('сервер временно недоступен');}if(!res.ok)throw new Error(data.message||'не удалось выполнить запрос');return data;};
