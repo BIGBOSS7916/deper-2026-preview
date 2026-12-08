@@ -110,6 +110,12 @@ html,body,button,a,input,select,textarea,[role=button],.wizard,.wizard-scroll{to
 [data-nomination="donat"] .choice-art img{object-fit:contain;object-position:center;background:#151411}
 .nominee-grid:has(img[src*="/nominees/gameboy.webp"]) .nominee-art{aspect-ratio:16/9;height:auto}
 .nominee-grid:has(img[src*="/nominees/gameboy.webp"]) .nominee-art img{object-fit:contain;object-position:center}
+
+/* Preserve posters and mixed aspect ratios without cropping their titles. */
+:is([data-nomination="event"],[data-nomination="tournament"],[data-nomination="update"],[data-nomination="zavoz"]) .choice-art{aspect-ratio:4/3!important}
+:is([data-nomination="event"],[data-nomination="tournament"],[data-nomination="update"],[data-nomination="zavoz"]) .choice-art img{object-fit:contain;object-position:center;background:#151411}
+.nominee-grid:has(img:is([src*="/nominees/march8.webp"],[src*="/nominees/duo.webp"],[src*="/nominees/april.webp"],[src*="/nominees/purchase.webp"])) .nominee-art{height:auto;aspect-ratio:4/3}
+.nominee-grid:has(img:is([src*="/nominees/march8.webp"],[src*="/nominees/duo.webp"],[src*="/nominees/april.webp"],[src*="/nominees/purchase.webp"])) .nominee-art img{object-fit:contain;object-position:center}
 </style><script src="./wrapped-avatar.js"></script><script>// Set mode to 'server' only after implementing docs/API.md and loading the official Telegram SDK before this script.
 window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, storageKey: 'the-deper-2026-demo-v2' };
 </script><script>window.DEPER_DATA = (() => {
@@ -338,7 +344,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/4178",
     "initials": "ИВ",
-    "image": "",
+    "image": "./award-assets/nominees/march8.webp",
     "active": true,
     "sample": false
    },
@@ -348,7 +354,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/5557",
     "initials": "ИВ",
-    "image": "",
+    "image": "./award-assets/nominees/victory.webp",
     "active": true,
     "sample": false
    },
@@ -358,7 +364,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/7395",
     "initials": "НО",
-    "image": "",
+    "image": "./award-assets/nominees/night13.webp",
     "active": true,
     "sample": false
    }
@@ -380,7 +386,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_tournaments/68",
     "initials": "ST",
-    "image": "",
+    "image": "./award-assets/nominees/major-autumn.webp",
     "active": true,
     "sample": false
    },
@@ -390,7 +396,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/2233",
     "initials": "DO",
-    "image": "",
+    "image": "./award-assets/nominees/duo.webp",
     "active": true,
     "sample": false
    },
@@ -400,7 +406,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/3690",
     "initials": "ТУ",
-    "image": "",
+    "image": "./award-assets/nominees/clash.webp",
     "active": true,
     "sample": false
    },
@@ -410,7 +416,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/5057",
     "initials": "ТУ",
-    "image": "",
+    "image": "./award-assets/nominees/brawl.webp",
     "active": true,
     "sample": false
    }
@@ -442,7 +448,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/4729",
     "initials": "ГЛ",
-    "image": "",
+    "image": "./award-assets/nominees/april.webp",
     "active": true,
     "sample": false
    },
@@ -452,7 +458,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/6072",
     "initials": "ЛЕ",
-    "image": "",
+    "image": "./award-assets/nominees/summer.webp",
     "active": true,
     "sample": false
    },
@@ -462,7 +468,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_dev/7205",
     "initials": "DO",
-    "image": "",
+    "image": "./award-assets/nominees/dodeper3.webp",
     "active": true,
     "sample": false
    }
@@ -484,7 +490,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/turtle_squad_tg/2451",
     "initials": "ПО",
-    "image": "",
+    "image": "./award-assets/nominees/purchase.webp",
     "active": true,
     "sample": false
    },
@@ -494,7 +500,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/turtle_squad_tg/1789",
     "initials": "КО",
-    "image": "",
+    "image": "./award-assets/nominees/collab.webp",
     "active": true,
     "sample": false
    },
@@ -514,7 +520,7 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
     "description": "",
     "source": "https://t.me/dodeper_tournaments/68",
     "initials": "DO",
-    "image": "",
+    "image": "./award-assets/nominees/major-autumn.webp",
     "active": true,
     "sample": false
    }
@@ -816,12 +822,12 @@ window.DEPER_CONFIG = { mode: 'demo', apiBase: '/api/deper/v1', season: 2026, st
   "number": "16"
  }
 ];
- return {season:2026,catalogRevision:3,stage:'open',opensAt:'2026-12-18T12:00:00+03:00',closesAt:null,resultsPublished:false,wrappedEnabled:false,categories,votes:{},counts:{},isAdmin:true,viewer:{name:'гость демоверсии'}};
+ return {season:2026,catalogRevision:4,stage:'open',opensAt:'2026-12-18T12:00:00+03:00',closesAt:null,resultsPublished:false,wrappedEnabled:false,categories,votes:{},counts:{},isAdmin:true,viewer:{name:'гость демоверсии'}};
 })();
 </script><script>(() => {
  const cfg=window.DEPER_CONFIG, clone=x=>JSON.parse(JSON.stringify(x));
  let state=clone(window.DEPER_DATA), storageWarning=false;
- if(cfg.mode==='demo'){try{const raw=localStorage.getItem(cfg.storageKey);if(raw){const parsed=JSON.parse(raw);if(parsed.season===2026&&Array.isArray(parsed.categories)&&parsed.votes){state=parsed;if((state.catalogRevision||0)<3){const fresh=clone(window.DEPER_DATA.categories);for(const c of fresh){const old=state.categories.find(x=>x.id===c.id);if(!old)continue;for(const n of c.nominees){const prev=old.nominees.find(x=>x.id===n.id);if(prev?.image&&!n.image)n.image=prev.image;}if(c.nominees.some(n=>n.id===old.winnerId))c.winnerId=old.winnerId;}state.categories=fresh;state.catalogRevision=3;state.resultsPublished=false;localStorage.setItem(cfg.storageKey,JSON.stringify(state));}}}}catch(e){storageWarning=true;}}
+ if(cfg.mode==='demo'){try{const raw=localStorage.getItem(cfg.storageKey);if(raw){const parsed=JSON.parse(raw);if(parsed.season===2026&&Array.isArray(parsed.categories)&&parsed.votes){state=parsed;if((state.catalogRevision||0)<4){const fresh=clone(window.DEPER_DATA.categories);for(const c of fresh){const old=state.categories.find(x=>x.id===c.id);if(!old)continue;for(const n of c.nominees){const prev=old.nominees.find(x=>x.id===n.id);if(prev?.image&&!n.image)n.image=prev.image;}if(c.nominees.some(n=>n.id===old.winnerId))c.winnerId=old.winnerId;}state.categories=fresh;state.catalogRevision=4;state.resultsPublished=false;localStorage.setItem(cfg.storageKey,JSON.stringify(state));}}}}catch(e){storageWarning=true;}}
  const persist=()=>{try{localStorage.setItem(cfg.storageKey,JSON.stringify(state));}catch(e){storageWarning=true;}return clone(state)};
  const stage=s=>{if(s.resultsPublished)return 'published';if(s.stage!=='auto')return s.stage;const now=Date.now();if(now<Date.parse(s.opensAt))return 'upcoming';if(s.closesAt&&now>=Date.parse(s.closesAt))return 'closed';return 'open';};
  const request=async(path,method='GET',body)=>{const initData=window.Telegram?.WebApp?.initData;if(!initData)throw new Error('открой приложение через telegram');const res=await fetch(cfg.apiBase+path,{method,headers:{'Content-Type':'application/json','Authorization':'tma '+initData},cache:'no-store',...(body===undefined?{}:{body:JSON.stringify(body)})});let data;try{data=await res.json()}catch{throw new Error('сервер временно недоступен');}if(!res.ok)throw new Error(data.message||'не удалось выполнить запрос');return data;};
